@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Law Hierarchy｜Unity のヒエラルキーを見やすくするエディタ拡張</title>
+<meta name="description" content="Unity のヒエラルキーを見やすく、さわりやすくするエディタ拡張。マーカー、テーマ、フォルダの色、パッケージの仕分け、アバターの重さまで。">
+<meta property="og:title" content="Law Hierarchy">
+<meta property="og:description" content="Unity のヒエラルキーを見やすくするエディタ拡張">
+<meta property="og:image" content="https://lawdamassy.github.io/law-hierarchy/img/og.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&family=Montserrat:wght@200;300;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0c0b11;
+    --panel: #14131b;
+    --line: rgba(255,255,255,0.08);
+    --text: #e9e7ef;
+    --dim: #9a97a8;
+    --accent: #7a3cff;
+    --accent-soft: rgba(122,60,255,0.16);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Noto Sans JP", system-ui, sans-serif;
+    font-weight: 300;
+    line-height: 1.9;
+    letter-spacing: 0.04em;
+    overflow-x: hidden;
+  }
+  a { color: inherit; }
+  .en { font-family: "Montserrat", sans-serif; letter-spacing: 0.22em; text-transform: uppercase; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+
+  header.top {
+    position: fixed; inset: 0 0 auto 0; z-index: 10;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 28px;
+    background: linear-gradient(to bottom, rgba(12,11,17,0.92), rgba(12,11,17,0));
+    backdrop-filter: blur(6px);
+  }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-size: 12px; }
+  .brand i { width: 12px; height: 12px; border: 1px solid var(--text); transform: rotate(45deg); display: inline-block; position: relative; }
+  .brand i::after { content: ""; position: absolute; inset: 3px; background: var(--accent); }
+  nav a { font-size: 11px; text-decoration: none; color: var(--dim); margin-left: 26px; transition: color .2s; }
+  nav a:hover { color: var(--text); }
+
+  .hero { position: relative; min-height: 100vh; display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; gap: 56px; padding: 120px 28px 80px; max-width: 1180px; margin: 0 auto; }
+  .hero::before {
+    content: ""; position: absolute; inset: 0 -40vw; z-index: -1;
+    background:
+      linear-gradient(115deg, transparent 0 58%, rgba(122,60,255,0.07) 58% 64%, transparent 64%),
+      linear-gradient(115deg, transparent 0 70%, rgba(255,255,255,0.025) 70% 82%, transparent 82%);
+  }
+  .hero-art { position: relative; }
+  .hero-art img { width: 100%; display: block; border: 1px solid var(--line); }
+  .hero-art::after { content: ""; position: absolute; right: -14px; bottom: -14px; width: 46%; height: 46%; border-right: 1px solid var(--accent); border-bottom: 1px solid var(--accent); pointer-events: none; }
+  .kicker { font-size: 11px; color: var(--dim); }
+  h1 { font-family: "Montserrat", sans-serif; font-weight: 200; font-size: clamp(44px, 6.4vw, 84px); line-height: 1.02; letter-spacing: 0.04em; margin: 18px 0 26px; }
+  h1 b { font-weight: 500; }
+  .lead { color: var(--dim); font-size: 15px; max-width: 30em; }
+  .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; align-items: center; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 13px 26px; font-size: 13px; text-decoration: none; border: 1px solid var(--accent); background: var(--accent); color: #fff; letter-spacing: 0.12em; transition: background .2s, color .2s; }
+  .btn:hover { background: transparent; }
+  .btn.off { background: transparent; border-color: var(--line); color: var(--dim); cursor: default; }
+  .btn.ghost { background: transparent; border-color: var(--line); color: var(--text); }
+  .btn.ghost:hover { border-color: var(--text); }
+  .ver { font-size: 11px; color: var(--dim); }
+
+  section { padding: 110px 0; border-top: 1px solid var(--line); position: relative; }
+  .sec-head { display: flex; align-items: baseline; gap: 20px; margin-bottom: 54px; }
+  .sec-head .num { font-family: "Montserrat", sans-serif; font-weight: 200; font-size: 13px; color: var(--accent); letter-spacing: 0.2em; }
+  .sec-head h2 { margin: 0; font-weight: 300; font-size: 26px; letter-spacing: 0.12em; }
+  .sec-head .en { font-size: 10px; color: var(--dim); margin-left: auto; }
+
+  .feature { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; margin-bottom: 96px; }
+  .feature:last-child { margin-bottom: 0; }
+  .feature.flip .shot { order: 2; }
+  .shot { position: relative; }
+  .shot img { width: 100%; display: block; border: 1px solid var(--line); background: var(--panel); }
+  .shot.tall img { max-height: 620px; object-fit: cover; object-position: top; }
+  .shot::before { content: ""; position: absolute; left: -10px; top: -10px; width: 10px; height: 10px; background: var(--accent); }
+  .feature h3 { font-weight: 400; font-size: 20px; margin: 0 0 6px; letter-spacing: 0.1em; }
+  .feature .en { font-size: 10px; color: var(--accent); }
+  .feature p { color: var(--dim); font-size: 14px; }
+  .feature ul { padding: 0; margin: 18px 0 0; list-style: none; font-size: 14px; }
+  .feature li { padding: 9px 0 9px 22px; border-bottom: 1px solid var(--line); position: relative; }
+  .feature li::before { content: ""; position: absolute; left: 2px; top: 50%; width: 7px; height: 7px; border: 1px solid var(--accent); transform: translateY(-50%) rotate(45deg); }
+
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .cell { background: var(--bg); padding: 34px 30px; }
+  .cell .en { font-size: 10px; color: var(--accent); }
+  .cell h4 { margin: 6px 0 10px; font-weight: 400; font-size: 16px; letter-spacing: 0.08em; }
+  .cell p { margin: 0; color: var(--dim); font-size: 13px; }
+
+  .steps { counter-reset: s; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .step { border-top: 1px solid var(--accent); padding-top: 22px; }
+  .step::before { counter-increment: s; content: "0" counter(s); font-family: "Montserrat", sans-serif; font-weight: 200; font-size: 30px; color: var(--accent); display: block; margin-bottom: 8px; }
+  .step p { margin: 0; color: var(--dim); font-size: 14px; }
+  .step b { color: var(--text); font-weight: 400; }
+
+  table.spec { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .spec th, .spec td { text-align: left; padding: 16px 4px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .spec th { width: 30%; font-weight: 400; color: var(--dim); }
+
+  .log { border-left: 1px solid var(--line); padding-left: 30px; }
+  .log-item { position: relative; padding-bottom: 34px; }
+  .log-item::before { content: ""; position: absolute; left: -35px; top: 10px; width: 9px; height: 9px; background: var(--accent); transform: rotate(45deg); }
+  .log-item h4 { margin: 0; font-family: "Montserrat", sans-serif; font-weight: 300; font-size: 18px; letter-spacing: 0.14em; }
+  .log-item time { font-size: 11px; color: var(--dim); }
+  .log-item ul { margin: 8px 0 0; padding-left: 18px; color: var(--dim); font-size: 14px; }
+
+  footer { border-top: 1px solid var(--line); padding: 46px 0 60px; font-size: 11px; color: var(--dim); }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; padding-top: 100px; gap: 40px; min-height: auto; }
+    .feature, .feature.flip { grid-template-columns: 1fr; gap: 30px; }
+    .feature.flip .shot { order: 0; }
+    .grid, .steps { grid-template-columns: 1fr; }
+    nav a:not(:last-child) { display: none; }
+    section { padding: 80px 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand en" href="#">
+    <i></i>Law Hierarchy
+  </a>
+  <nav class="en">
+    <a href="#features">Features</a>
+    <a href="#update">Update</a>
+    <a href="#changelog">Changelog</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div>
+    <div class="kicker en">Unity Editor Extension</div>
+    <h1><b>LAW</b><br>HIERARCHY</h1>
+    <p class="lead">Unity のヒエラルキーを、見やすく、さわりやすく。<br>行の色分け、テーマ、フォルダの色、パッケージの仕分け、アバターの重さまで、ひとつのツールで。</p>
+    <div class="actions">
+      <!-- BOOTH の商品ページができたら、下の行を <a class="btn" href="BOOTH の URL">BOOTH で見る</a> に書き換える -->
+      <span class="btn off">BOOTH（準備中）</span>
+      <a class="btn ghost" href="#changelog">更新履歴</a>
+      <span class="ver en">ver 1.0.1</span>
+    </div>
+  </div>
+  <div class="hero-art">
+    <img src="img/hero.webp" alt="Law Hierarchy" width="1200" height="1200">
+  </div>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">01</span><h2>できること</h2><span class="en">Features</span></div>
+
+    <div class="feature">
+      <div class="shot tall"><img src="img/hierarchy.webp" alt="ヒエラルキーの表示" loading="lazy"></div>
+      <div>
+        <div class="en">Hierarchy</div>
+        <h3>ひと目でわかるヒエラルキー</h3>
+        <p>オン／オフやロックのスイッチ、コンポーネントのアイコン、ポリゴン数などを行の右に並べます。</p>
+        <ul>
+          <li>なぞるだけで、何行でもまとめて切り替え</li>
+          <li>行を色分けするマーカー</li>
+          <li>Ctrl+Z 1 回で、まとめて元に戻せる</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="feature flip">
+      <div class="shot"><img src="img/settings.webp" alt="テーマの設定画面" loading="lazy"></div>
+      <div>
+        <div class="en">Theme</div>
+        <h3>好きな色に着せ替え</h3>
+        <p>プリセットから選ぶか、自分で色を組み合わせてテーマにできます。Unity のライト／ダークにも自動で合わせます。</p>
+        <ul>
+          <li>テーマは書き出して、人と共有できる</li>
+          <li>マウスを乗せると、変わる場所が光るプレビュー</li>
+          <li>簡単／詳細の切り替えで、迷わない設定画面</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="cell"><div class="en">Folder</div><h4>フォルダスタイル</h4><p>Project のフォルダに色・画像・絵文字のアイコンを付けられます。</p></div>
+      <div class="cell"><div class="en">Package</div><h4>パッケージの仕分け</h4><p>.unitypackage や zip をまとめてインポートし、履歴から整理・アンインストールできます。</p></div>
+      <div class="cell"><div class="en">Weight</div><h4>アバターの重さ</h4><p>VRChat のパフォーマンスランクを表示し、何が重いかを詳しく見られます。</p></div>
+      <div class="cell"><div class="en">Settings</div><h4>設定の持ち運び</h4><p>設定をファイルに書き出して、別のプロジェクトへそのまま持っていけます。</p></div>
+      <div class="cell"><div class="en">Light</div><h4>軽さへの気づかい</h4><p>見えていないときや軽量モードでは動きを止め、エディタを重くしません。</p></div>
+      <div class="cell"><div class="en">Safe</div><h4>アバターを汚さない</h4><p>設定はプロジェクトの UserSettings に保存し、シーンやアバターには書き込みません。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="update">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">02</span><h2>更新のしかた</h2><span class="en">Update</span></div>
+    <div class="steps">
+      <div class="step"><p>新しい版が出ると、設定画面の右下の <b>ver</b> が赤くなって知らせます。</p></div>
+      <div class="step"><p><b>BOOTH の購入履歴</b>から、新しい版をダウンロードします。</p></div>
+      <div class="step"><p>今のプロジェクトに、<b>上からインポート</b>するだけです。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="spec">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">03</span><h2>動作環境</h2><span class="en">Requirements</span></div>
+    <table class="spec">
+      <tr><th>Unity</th><td>2022.3（VRChat の推奨版）</td></tr>
+      <tr><th>表示の言語</th><td>日本語 / English</td></tr>
+      <tr><th>入っているもの</th><td>unitypackage、利用規約</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="changelog">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">04</span><h2>更新履歴</h2><span class="en">Changelog</span></div>
+    <div class="log">
+      <div class="log-item">
+        <h4>VER 1.0.1</h4>
+        <ul><li>最初の公開版</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Lawdamassyしょっぷ</span>
+    <span>フォルダの絵文字アイコン：Fluent Emoji（MIT License）</span>
+  </div>
+</footer>
+
+</body>
+</html>
