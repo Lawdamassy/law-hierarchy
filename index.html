@@ -116,9 +116,19 @@
     transition: transform 1.8s var(--ease);
   }
   .panel-body { position: relative; border: 1px solid transparent; transition: background .9s, border-color .9s, box-shadow 1.2s; }
-  .band { aspect-ratio: 878 / 75; position: relative; overflow: hidden; border-bottom: 1px solid transparent; }
-  .band::before { content: ""; position: absolute; inset: 0; background: url(img/band.webp?v=2) center / cover; opacity: 0; transition: opacity 1s; }
-  .band::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 35%, rgba(255,255,255,.22) 50%, transparent 65%); transform: translateX(-100%); }
+  .win { border-bottom: 1px solid transparent; transition: border-color .9s; }
+  .tabbar { height: 22px; display: flex; align-items: flex-end; padding: 0 8px; background: transparent; transition: background .9s; }
+  .tab { height: 20px; display: inline-flex; align-items: center; gap: 6px; padding: 0 12px; font-size: 11px; color: transparent; border: 1px dashed rgba(167,123,255,.0); border-bottom: 0; border-radius: 3px 3px 0 0; transition: background .9s, color .7s, border-color .9s; }
+  .tab svg { width: 11px; height: 11px; }
+  .tab svg path { stroke: currentColor; fill: none; stroke-width: 1.3; }
+  .tb-r { margin-left: auto; align-self: center; display: flex; align-items: center; gap: 6px; color: transparent; font-style: normal; transition: color .7s; }
+  .tb-r svg { width: 11px; height: 11px; } .tb-r svg path { stroke: currentColor; fill: none; stroke-width: 1.2; }
+  .tb-r i { font-style: normal; font-size: 12px; }
+  .tool .ti { width: 14px; height: 14px; border: 1px dashed transparent; border-radius: 2px; transition: border-color .9s; }
+  .tool { height: 24px; display: flex; align-items: center; gap: 10px; padding: 0 8px; transition: background .9s; }
+  .tool .plus { font-size: 12px; color: transparent; width: 28px; height: 16px; display: inline-flex; align-items: center; justify-content: center; border: 1px dashed transparent; border-radius: 3px; transition: color .7s, border-color .9s; }
+  .tool .search { flex: 1; height: 16px; border-radius: 8px; border: 1px dashed transparent; font-size: 10px; color: transparent; display: flex; align-items: center; padding-left: 22px; position: relative; transition: background .9s, border-color .9s, color .7s; }
+  .tool .search::before { content: ""; position: absolute; left: 8px; top: 4px; width: 6px; height: 6px; border: 1px solid currentColor; border-radius: 50%; }
   .rows { position: relative; padding: 4px 0 6px; }
   .tree { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
   .tree path { fill: none; stroke: var(--accent-2); stroke-width: 1; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .7s var(--ease), stroke .9s; }
@@ -132,6 +142,12 @@
   .ico { position: relative; width: 14px; height: 14px; flex: none; margin-right: 6px; color: #c9c8d2; }
   .ico svg { width: 100%; height: 100%; display: block; }
   .ico svg * { stroke: currentColor; fill: none; stroke-width: 1.1; }
+  .car { position: absolute; left: -12px; top: 50%; margin-top: -4px; width: 0; height: 0; border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 6px solid #8f8e98; opacity: 0; transition: opacity .6s; }
+  .row.root .nm { font-weight: 500; }
+  .row.root .kb { color: transparent; font-size: 12px; margin-left: auto; transition: color .7s; }
+  .panel.done .row.root::before { background: #26252a; }
+  .panel.done .row.root .kb { color: #b9b8c2; }
+  .panel.done .car { opacity: 1; }
   .mk { position: absolute; left: -9px; top: 50%; width: 5px; height: 5px; margin-top: -2.5px; transform: rotate(45deg); opacity: 0; transition: opacity .6s; }
   .nm { position: relative; white-space: nowrap; color: transparent; transition: color .7s; }
   .ds { position: absolute; left: 0; top: 50%; height: 3px; margin-top: -1px; width: 100%; background: rgba(167,123,255,.55); transform: scaleX(0); transform-origin: left; transition: transform .6s var(--ease), opacity .6s; }
@@ -151,7 +167,7 @@
   .note::before { content: ""; position: absolute; top: 50%; height: 1px; width: 22px; background: currentColor; opacity: .6; }
   .note.l::before { right: calc(100% + 6px); }
   .note.r::before { left: calc(100% + 6px); display: none; }
-  .measure { position: absolute; top: 9%; bottom: 6px; left: -22px; width: 1px; background: rgba(167,123,255,.45); opacity: 0; transition: opacity .8s; }
+  .measure { position: absolute; top: 48px; bottom: 6px; left: -22px; width: 1px; background: rgba(167,123,255,.45); opacity: 0; transition: opacity .8s; }
   .measure::before, .measure::after { content: ""; position: absolute; left: -3px; width: 7px; height: 1px; background: inherit; }
   .measure::before { top: 0; } .measure::after { bottom: 0; }
   .cursor { position: absolute; width: 16px; height: 16px; pointer-events: none; opacity: 0; transition: opacity .3s; z-index: 3; }
@@ -162,7 +178,8 @@
   .panel.wire .ds { transform: scaleX(1); }
   .panel.wire .pc, .panel.wire .gut i { opacity: .8; }
   .panel.wire .panel-body { border-color: rgba(167,123,255,.35); }
-  .panel.wire .band { border-bottom-color: rgba(167,123,255,.35); }
+  .panel.wire .win { border-bottom-color: rgba(167,123,255,.35); }
+  .panel.wire .tab, .panel.wire .tool .plus, .panel.wire .tool .search, .panel.wire .tool .ti { border-color: rgba(167,123,255,.55); }
   .panel.wire .note, .panel.wire .measure { opacity: 1; }
   .panel.wire ~ .floor { opacity: 1; }
 
@@ -178,10 +195,15 @@
   /* done: the real UI */
   .panel.done { transform: rotateX(9deg) translateY(0) scale(1); }
   .panel.done .panel-body { background: var(--ui); border-color: #4a4952; box-shadow: 0 40px 70px -30px rgba(0,0,0,.9), 0 0 0 1px rgba(0,0,0,.4); }
-  .panel.done .band { border-bottom-color: #4a4952; }
-  .panel.done .band::before { opacity: 1; }
-  .panel.done .band::after { animation: sweep 9s 2.5s ease-in-out infinite; }
-  .panel.done .row:nth-child(even)::before { background: var(--ui-row); }
+  .panel.done .win { border-bottom-color: #1a1a1d; }
+  .panel.done .tabbar { background: #19181c; }
+  .panel.done .tab { background: #2a292f; color: #d4d3dc; border-color: transparent; }
+  .panel.done .tool { background: #2f2e35; }
+  .panel.done .tool .plus { color: #c9c8d2; border-color: transparent; }
+  .panel.done .tb-r { color: #b9b8c2; }
+  .panel.done .tool .ti { border: 1px solid #6a6972; }
+  .panel.done .tool .search { background: #1e1d22; border-color: #3c3b43; border-style: solid; color: #77767f; }
+  .panel.done .rows { background: #323136; }
   .panel.done .row.sel::before { background: var(--sel); }
   .panel.done .tree path { stroke: #8d8c96; }
   .panel.done .nm { color: #dedde6; }
@@ -343,7 +365,7 @@
   <div class="stage" aria-hidden="true">
     <div class="panel" id="panel">
       <div class="panel-body">
-        <div class="band"></div>
+        <div class="win"><div class="tabbar"><span class="tab"><svg viewBox="0 0 11 11"><path d="M1 2.5 H10 M1 5.5 H10 M1 8.5 H10"/></svg>ヒエラルキー</span><span class="tb-r"><svg viewBox="0 0 12 12"><path d="M3.5 5.5 V4 a2.5 2.5 0 0 1 5 0 V5.5 M2.5 5.5 H9.5 V10.5 H2.5 Z"/></svg><i>⋮</i></span></div><div class="tool"><span class="plus">+ ▾</span><span class="search">All</span><span class="ti"></span></div></div>
         <div class="measure"></div>
         <div class="rows" id="rows">
           <svg class="tree" id="tree"></svg>
@@ -460,11 +482,11 @@
 <script>
 (function () {
   var rows = [
-    { d: 0, n: "_PromoRec", ic: "scene" },
+    { d: 0, n: "SampleScene", ic: "scene" },
     { d: 1, n: "シーンobject", sel: 1, b: [["cnt", "3"], ["txt", "96△"]] },
     { d: 2, n: "Main Camera", b: [["txt tx2", "MainCamera"]] },
     { d: 2, n: "Directional Light", b: [["txt eo tx2", "EditorOnly"]] },
-    { d: 1, n: "MANUKA_lilToon", b: [["cnt", "23"], ["txt tx2", "計 117k△"], ["txt vp", "Very Poor"]] },
+    { d: 1, n: "Avatar", b: [["cnt", "23"], ["txt tx2", "計 117k△"], ["txt vp", "Very Poor"]] },
     { d: 2, n: "Armature", b: [["cnt", "2"]] },
     { d: 3, n: "Hips", b: [["cnt", "9"]] },
     { d: 4, n: "Spine", b: [["cnt", "2"]] },
@@ -491,7 +513,8 @@
 
   rows.forEach(function (r, i) {
     var el = document.createElement("div");
-    el.className = "row" + (r.sel ? " sel" : "");
+    var kids = rows[i + 1] && rows[i + 1].d > r.d;
+    el.className = "row" + (r.sel ? " sel" : "") + (r.ic === "scene" ? " root" : "");
     var pcs = (r.b || []).map(function (p, k) {
       return '<span class="pc ' + p[0] + '" style="--dl:' + (i * 35 + k * 60) + 'ms">' + p[1] + "</span>";
     }).join("");
@@ -499,9 +522,9 @@
       '<span class="sweep"></span>' +
       '<span class="gut"><i style="transition-delay:' + (300 + i * STEP) + 'ms"></i></span>' +
       '<span class="ind" style="width:' + (r.d * 15) + 'px"></span>' +
-      '<span class="ico">' + (r.mk ? '<span class="mk" style="background:' + r.mk + '"></span>' : "") + (r.ic === "scene" ? SCENE : CUBE) + "</span>" +
+      '<span class="ico">' + (kids && r.d > 0 ? '<span class="car"></span>' : "") + (r.mk ? '<span class="mk" style="background:' + r.mk + '"></span>' : "") + (r.ic === "scene" ? SCENE : CUBE) + "</span>" +
       '<span class="nm">' + r.n + '<span class="ds" style="transition-delay:' + (420 + i * STEP) + 'ms"></span></span>' +
-      '<span class="rt">' + pcs + '<span class="pc chk" style="--dl:' + (i * 35 + 120) + 'ms">' + CHECK + "</span></span>";
+      (r.ic === "scene" ? '<span class="kb">⋮</span>' : '<span class="rt">' + pcs + '<span class="pc chk" style="--dl:' + (i * 35 + 120) + 'ms">' + CHECK + "</span></span>");
     box.appendChild(el);
   });
 
@@ -523,7 +546,8 @@
       for (var p = i - 1; p >= 0; p--) if (rows[p].d === r.d - 1) break;
       if (p < 0) return;
       var a = pos[p], b = pos[i];
-      html += '<path pathLength="1" style="transition-delay:' + (300 + i * STEP) + 'ms" d="M' + a.x + " " + (a.y + 7) + " V" + b.y + " H" + (b.l - 2) + '"/>';
+      var kids = rows[i + 1] && rows[i + 1].d > r.d;
+      html += '<path pathLength="1" style="transition-delay:' + (300 + i * STEP) + 'ms" d="M' + a.x + " " + (a.y + 7) + " V" + b.y + " H" + (b.l - (kids ? 14 : 2)) + '"/>';
     });
     tree.innerHTML = html;
   }
