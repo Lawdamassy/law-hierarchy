@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Law Hierarchy｜Unity のヒエラルキーを見やすくするエディタ拡張</title>
-<meta name="description" content="Unity のヒエラルキーを、見やすく、さわりやすく。マーカー、テーマ、フォルダスタイル、パッケージの仕分け、アバターの重さまで。">
+<meta name="description" content="VRChat のアバター改変にも。Unity のヒエラルキーを見やすく、さわりやすくするエディタ拡張。マーカー、テーマ、フォルダの色とアイコン、パッケージの仕分け、アバターの重さまで。">
 <meta property="og:title" content="Law Hierarchy">
 <meta property="og:description" content="Unity のヒエラルキーを見やすくするエディタ拡張">
 <meta property="og:image" content="https://lawdamassy.github.io/law-hierarchy/img/og.jpg?v=2">
@@ -255,7 +255,7 @@
     <div class="kicker en">Unity Editor Extension</div>
     <h1><span><i>LAW</i></span><span><i>HIERARCHY</i></span></h1>
     <p class="subline mono">HIERARCHY<em>/</em>THEME<em>/</em>FOLDER<em>/</em>PACKAGE</p>
-    <p class="lead">Unity のヒエラルキーを、見やすく、さわりやすく。<br>骨組みの深いアバターでも、どこに何があるかがひと目でわかります。</p>
+    <p class="lead">Unity のヒエラルキーを、見やすく、さわりやすく。<br>階層の深いアバターでも、どこに何があるかがひと目でわかります。</p>
     <div class="actions">
       <!-- BOOTH の商品ページができたら、下の行を <a class="btn" href="BOOTH の URL">BOOTH で見る</a> に書き換える -->
       <span class="btn off">BOOTH（準備中）</span>
@@ -290,36 +290,51 @@
       <div>
         <div class="en">Theme</div>
         <h3>好きな色に着せ替え</h3>
-        <p>プリセットから選ぶか、自分で色を組み合わせてテーマにできます。Unity のライト／ダークにも自動で合わせます。</p>
+        <p>7 つのプリセットから選べるほか、色を自分で組み合わせて、名前を付けたプリセットとして保存できます。Unity 本体をライト／ダークに切り替えても、自動で合わせます。</p>
         <ul>
-          <li>テーマは書き出して、人と共有できる</li>
-          <li>マウスを乗せると、変わる場所が光るプレビュー</li>
-          <li>簡単／詳細の切り替えで、迷わない設定画面</li>
+          <li>テーマはファイルにエクスポートして、人と共有できる</li>
+          <li>設定にホバーすると、変わる部分がプレビューでハイライトされる</li>
+          <li>「Unity に適用する」をオンにすると、Unity の画面全体もテーマの色になる（オフですぐ元どおり）</li>
+          <li>設定画面は「簡単／詳細」で、見せる項目の量を切り替えられる</li>
         </ul>
       </div>
     </div>
 
     <div class="feature flip" data-rv>
-      <div class="shot small"><img src="img/folders.webp?v=2" alt="フォルダスタイル" width="360" height="150" loading="lazy"></div>
+      <div class="shot"><img src="img/hier.webp?v=3" alt="Law Hierarchy を入れたヒエラルキー" width="546" height="297" loading="lazy"></div>
       <div>
-        <div class="en">Hierarchy / Folder</div>
+        <div class="en">Hierarchy</div>
         <h3>なぞるだけで、まとめて</h3>
-        <p>ヒエラルキーのスイッチは、なぞるだけで何行でもまとめて切り替えられます。Project のフォルダにも色・画像・絵文字のアイコンを付けられます。</p>
+        <p>表示のチェックボックスや、マーカーのドット（行の左の小さな丸）は、縦にドラッグするだけで何行でもまとめて変えられます。行き過ぎたら戻るだけで元どおり。あとからでも Ctrl+Z 1 回で、全部取り消せます。</p>
         <ul>
-          <li>行を色分けするマーカー</li>
-          <li>コンポーネントのアイコン、ポリゴン数、子の数</li>
-          <li>Ctrl+Z 1 回で、まとめて元に戻せる</li>
+          <li>行をマーカーの色で塗り分けられる</li>
+          <li>コンポーネントのアイコン、ポリゴン数、子の数を表示する</li>
+          <li>Missing Script などの問題は、赤で知らせる</li>
+          <li>ロックした行は、編集やシーンでのうっかり選択を防げる</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="feature" data-rv>
+      <div class="shot small"><img src="img/folders.webp?v=2" alt="フォルダスタイルで色とアイコンを付けた Project のフォルダ" width="360" height="150" loading="lazy"></div>
+      <div>
+        <div class="en">Folder</div>
+        <h3>フォルダにも色とアイコン</h3>
+        <p>Project ウィンドウのフォルダに、色・絵文字・画像のアイコンを付けられます。BOOTH などの URL を貼ると、商品のサムネイルをフォルダの画像にできます。</p>
+        <ul>
+          <li>右クリック →「Law Hierarchy」→「フォルダスタイル…」</li>
+          <li>PC の画像を「マイアイコン」に追加して、何度でも使える</li>
         </ul>
       </div>
     </div>
 
     <div class="grid" data-rv>
-      <div class="cell"><div class="en">Package</div><h4>パッケージの仕分け</h4><p>.unitypackage や zip をまとめてインポートし、履歴から整理・アンインストールできます。</p></div>
-      <div class="cell"><div class="en">Weight</div><h4>アバターの重さ</h4><p>VRChat のパフォーマンスランクを表示し、何が重いかを詳しく見られます。</p></div>
-      <div class="cell"><div class="en">Settings</div><h4>設定の持ち運び</h4><p>設定をファイルに書き出して、別のプロジェクトへそのまま持っていけます。</p></div>
-      <div class="cell"><div class="en">Light</div><h4>軽さへの気づかい</h4><p>見えていないときや軽量モードでは動きを止め、エディタを重くしません。</p></div>
-      <div class="cell"><div class="en">Safe</div><h4>アバターを汚さない</h4><p>設定はプロジェクトの UserSettings に保存し、シーンやアバターには書き込みません。</p></div>
-      <div class="cell"><div class="en">Undo</div><h4>いつでも戻せる</h4><p>ツールでの変更は Ctrl+Z で戻せます。消すような操作の前には確認が出ます。</p></div>
+      <div class="cell"><div class="en">Package</div><h4>パッケージの仕分け</h4><p>.unitypackage を、ルールに合わせてアバター・服・髪などのフォルダへ仕分けてインポート。zip の中身もまとめて入れられます。履歴から、インポートの取り消しや古いファイルの整理もできます。</p></div>
+      <div class="cell"><div class="en">Weight</div><h4>アバターの重さ</h4><p>VRChat のパフォーマンスランクの目安を、ヒエラルキーのアバターの行に表示します。クリックすると、ポリゴン・テクスチャなどの内訳を見られます。</p></div>
+      <div class="cell"><div class="en">Settings</div><h4>設定の持ち運び</h4><p>設定をファイルにエクスポートして、別のプロジェクトにインポートできます。「新しいプロジェクトのデフォルト」に保存しておけば、これから Law Hierarchy を入れるプロジェクトも、最初からその設定で始まります。</p></div>
+      <div class="cell"><div class="en">Light</div><h4>使っていないときは止まる</h4><p>設定ウィンドウのアニメーションは、ウィンドウが隠れているとき・ほかのアプリを使っているとき・プレイモード中は自動で止まります。軽量モードにすれば、ずっと止めておけます。</p></div>
+      <div class="cell"><div class="en">Safe</div><h4>設定はアバターに残らない</h4><p>設定・テーマ・マーカー・ロックは、プロジェクトの UserSettings フォルダに保存します。シーンやアバターには書き込まないので、アップロードには影響しません。</p></div>
+      <div class="cell"><div class="en">Undo</div><h4>まちがえても戻せる</h4><p>ヒエラルキーや設定での変更は、Ctrl+Z で戻せます。ファイルを消すときは確認が出て、消したファイルもゴミ箱から戻せます。</p></div>
     </div>
   </div>
 </section>
@@ -328,9 +343,9 @@
   <div class="wrap">
     <div class="sec-head" data-rv><span class="num">02</span><h2>更新のしかた</h2><span class="en">Update</span></div>
     <div class="steps" data-rv>
-      <div class="step"><p>新しい版が出ると、設定画面の右下の <b>ver</b> が赤くなって知らせます。</p></div>
-      <div class="step"><p><b>BOOTH の購入履歴</b>から、新しい版をダウンロードします。</p></div>
-      <div class="step"><p>今のプロジェクトに、<b>上からインポート</b>するだけです。</p></div>
+      <div class="step"><p>新しいバージョンが出ると、設定ウィンドウ（メニューの LawTool → Law Hierarchy）の右上の <b>ver</b> が赤くなり、新しい番号が横に出ます。</p></div>
+      <div class="step"><p><b>BOOTH の購入履歴</b>から、新しいバージョンをダウンロードします。</p></div>
+      <div class="step"><p>ダウンロードした unitypackage を、今のプロジェクトに<b>そのままインポート</b>するだけです（古いファイルは上書きされます）。</p></div>
     </div>
     <div class="actions" data-rv><a class="btn ghost" href="https://github.com/Lawdamassy/law-hierarchy" target="_blank" rel="noopener">更新履歴を見る（GitHub）</a></div>
   </div>
@@ -340,8 +355,8 @@
   <div class="wrap">
     <div class="sec-head" data-rv><span class="num">03</span><h2>動作環境</h2><span class="en">Requirements</span></div>
     <table class="spec" data-rv>
-      <tr><th>Unity</th><td>2022.3（VRChat の推奨版）</td></tr>
-      <tr><th>表示の言語</th><td>日本語 / English</td></tr>
+      <tr><th>Unity</th><td>2022.3（VRChat で使うバージョン）</td></tr>
+      <tr><th>表示の言語</th><td>日本語 / English（Unity の言語に合わせて自動。設定でも変えられます）</td></tr>
       <tr><th>入っているもの</th><td>unitypackage、利用規約</td></tr>
     </table>
   </div>
@@ -351,9 +366,10 @@
   <div class="wrap closing">
     <div class="art" data-rv><img src="img/hero.webp?v=2" alt="Law Hierarchy" width="1200" height="1200" loading="lazy"></div>
     <div data-rv>
-      <div class="kicker en">Available on BOOTH</div>
+      <!-- 発売したら Coming soon on BOOTH → Available on BOOTH、「販売予定です」→「販売中です」に戻す -->
+      <div class="kicker en">Coming soon on BOOTH</div>
       <h2>LAW<br>HIERARCHY</h2>
-      <p>BOOTH で販売します。購入後は、BOOTH の購入履歴からいつでも最新版をダウンロードできます。</p>
+      <p>BOOTH で販売予定です。購入後は、BOOTH の購入履歴からいつでも最新バージョンをダウンロードできます。</p>
       <div class="actions">
         <!-- BOOTH の商品ページができたら、ここも書き換える -->
         <span class="btn off">BOOTH（準備中）</span>
