@@ -107,10 +107,11 @@
             mask-image: radial-gradient(ellipse 60% 90% at 50% 100%, #000 10%, transparent 70%);
     transform: perspective(500px) rotateX(62deg); transform-origin: 50% 100%; opacity: 0; transition: opacity 1.2s;
   }
-  .panel { position: relative; width: 100%; max-width: 620px; margin: 0 auto; transform-origin: 50% 70%;
+  .panel { position: relative; width: 546px; max-width: 100%; margin: 0 auto; transform-origin: 50% 70%;
     transform: rotateX(40deg) translateY(26px) scale(.94); transition: transform 1.8s var(--ease); }
-  .frame { position: relative; aspect-ratio: 545 / 226; outline: 1px solid transparent; outline-offset: 6px; transition: outline-color .9s, box-shadow 1.2s; }
+  .frame { position: relative; aspect-ratio: 546 / 297; outline: 1px solid transparent; outline-offset: 6px; transition: outline-color .9s, box-shadow 1.2s; }
   .frame img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .frame .real { image-rendering: -webkit-optimize-contrast; }
   .frame .wire { clip-path: inset(0 0 100% 0); transition: clip-path 2s cubic-bezier(.45,.05,.3,1), opacity 1s; }
   .frame .real { opacity: 0; transform: translateY(-10px); transition: opacity 1.2s var(--ease), transform 1.2s var(--ease); }
   .frame::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(100deg, transparent 42%, rgba(255,255,255,.12) 50%, transparent 58%) no-repeat; background-size: 300% 100%; background-position: 150% 0; }
@@ -125,8 +126,8 @@
   .panel.wire .frame { outline-color: rgba(167,123,255,.3); }
   .panel.wire .note, .panel.wire .measure { opacity: 1; }
   .panel.wire ~ .floor { opacity: 1; }
-  .panel.done { transform: rotateX(9deg) translateY(0) scale(1); }
-  .panel.done .real { opacity: 1; transform: none; }
+  .panel.done { transform: none; }
+  .panel.done .real { opacity: 1; transform: none; will-change: auto; }
   .panel.done .wire { opacity: 0; }
   .panel.done .frame { outline-color: transparent; box-shadow: 0 40px 70px -30px rgba(0,0,0,.95), 0 0 0 1px #46454e; }
   .panel.done .note, .panel.done .measure { opacity: 0; }
@@ -265,11 +266,11 @@
   <div class="stage" aria-hidden="true">
     <div class="panel" id="panel">
       <div class="frame">
-        <img class="wire" src="img/hier_wire.webp?v=1" alt="" width="1090" height="452">
-        <img class="real" src="img/hier.webp?v=1" alt="Law Hierarchy を入れたヒエラルキー" width="545" height="226">
+        <img class="wire" src="img/hier_wire.webp?v=3" alt="" width="1092" height="594">
+        <img class="real" src="img/hier.webp?v=3" alt="Law Hierarchy を入れたヒエラルキー" width="546" height="297">
         <span class="measure"></span>
         <span class="note mono r" style="top:44%">ROW 16PX</span>
-        <span class="note mono l" style="top:22%">NODE 12</span>
+        <span class="note mono l" style="top:22%">NODE 16</span>
         <span class="note mono r" style="top:94%">DEPTH 07</span>
       </div>
     </div>
