@@ -16,6 +16,7 @@ Unity のヒエラルキーを見やすくするエディタ拡張「Law Hierarc
 - ライト表示で、文字やアイコンが見づらいところを修正
 - パッケージの自動仕分けで、中のスクリプトが場所を使っているフォルダは動かさないように（インポート後にエラーが出ることがあったため）
 - Project のアイコンを大きくしたときに、フォルダの絵が切れるのを修正
+- パッケージの自動仕分けで「同じ名前のフォルダにまとめる」をやめました（衣装のフォルダにアバター名が付いていると、アバターのフォルダに入ってしまうため）。仕分けはルールと「その他」だけで決めます
 
 ### ver 1.0.1
 - 最初の公開版
@@ -38,6 +39,7 @@ The tool's code is not here. The tool will be sold on BOOTH.
 - Fixed text and icons that were hard to read in light mode
 - Package auto-sorting no longer moves a folder whose scripts use its location (this could cause errors after import)
 - Fixed folder icons being cut off when Project icons are enlarged
+- Removed "merge into same-name folders" from package auto-sorting (an outfit folder named after an avatar was put into that avatar's folder). Sorting now uses only rules and "Others"
 
 ### ver 1.0.1
 - First public release
