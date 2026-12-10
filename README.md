@@ -17,6 +17,7 @@ Unity のヒエラルキーを見やすくするエディタ拡張「Law Hierarc
 - パッケージの自動仕分けで、中のスクリプトが場所を使っているフォルダは動かさないように（インポート後にエラーが出ることがあったため）
 - Project のアイコンを大きくしたときに、フォルダの絵が切れるのを修正
 - パッケージの自動仕分けで「同じ名前のフォルダにまとめる」をやめました（衣装のフォルダにアバター名が付いていると、アバターのフォルダに入ってしまうため）。仕分けはルールと「その他」だけで決めます
+- パッケージの一番上のフォルダ名が仕分け先と同じ（Hair・Avatars など）とき、中身が仕分け先のフォルダに直接混ざるのを修正。今は「Hair/Hair」のように、フォルダごと入ります
 
 ### ver 1.0.1
 - 最初の公開版
@@ -40,6 +41,7 @@ The tool's code is not here. The tool will be sold on BOOTH.
 - Package auto-sorting no longer moves a folder whose scripts use its location (this could cause errors after import)
 - Fixed folder icons being cut off when Project icons are enlarged
 - Removed "merge into same-name folders" from package auto-sorting (an outfit folder named after an avatar was put into that avatar's folder). Sorting now uses only rules and "Others"
+- Fixed packages whose top folder has the same name as the sort destination (Hair, Avatars, etc.) spilling their contents straight into that folder. They now go in as a whole folder, like "Hair/Hair"
 
 ### ver 1.0.1
 - First public release
