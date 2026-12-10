@@ -10,6 +10,13 @@ Unity のヒエラルキーを見やすくするエディタ拡張「Law Hierarc
 
 ## 更新履歴
 
+### ver 1.0.2
+- フォルダをガラス風の見た目にできるように。スタイルを付けていないフォルダにも、まとめて色・アイコンを付けられるように
+- 設定画面のライト／ダークに、Unity 本体の色も合わせるように
+- ライト表示で、文字やアイコンが見づらいところを修正
+- パッケージの自動仕分けで、中のスクリプトが場所を使っているフォルダは動かさないように（インポート後にエラーが出ることがあったため）
+- Project のアイコンを大きくしたときに、フォルダの絵が切れるのを修正
+
 ### ver 1.0.1
 - 最初の公開版
 
@@ -24,6 +31,13 @@ The tool's code is not here. The tool will be sold on BOOTH.
 - To update, download the new version from your BOOTH purchase history and import it over the old one.
 
 ## Changelog
+
+### ver 1.0.2
+- Folders can now have a glass look. Folders without their own style can get a color and icon all at once
+- The light/dark setting of the settings window now also applies to Unity's own colors
+- Fixed text and icons that were hard to read in light mode
+- Package auto-sorting no longer moves a folder whose scripts use its location (this could cause errors after import)
+- Fixed folder icons being cut off when Project icons are enlarged
 
 ### ver 1.0.1
 - First public release
