@@ -10,7 +10,7 @@ Unity のヒエラルキーを見やすくするエディタ拡張「Law Hierarc
 
 ## Tips
 
-- [自作シェーダーの作り方（AI に頼むときの指示書つき）](tips/custom-shader.md)
+- [カスタムシェーダーの作り方（AI に頼むときの指示書つき）](tips/custom-shader.md)
 
 ## 更新履歴
 
@@ -38,7 +38,7 @@ The tool's code is not here. The tool is sold on BOOTH.
 
 ## Tips
 
-- [Making your own shader (with a ready-made prompt for AI)](tips/custom-shader.en.md)
+- [Making a custom shader (with a ready-made prompt for AI)](tips/custom-shader.en.md)
 
 ## Changelog
 
