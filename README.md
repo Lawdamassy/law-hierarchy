@@ -8,6 +8,10 @@ Unity のヒエラルキーを見やすくするエディタ拡張「Law Hierarc
 - `version.json`：最新のバージョン。ツールが 1 日 1 回これを見て、新しいバージョンがあれば設定画面で知らせます
 - 更新するときは、BOOTH の購入履歴から新しいバージョンをダウンロードして、今のプロジェクトにそのままインポートしてください（古いファイルは上書きされます）
 
+## Tips
+
+- [自作シェーダーの作り方（AI に頼むときの指示書つき）](tips/custom-shader.md)
+
 ## 更新履歴
 
 ### ver 1.0.2
@@ -31,6 +35,10 @@ The tool's code is not here. The tool is sold on BOOTH.
 - Store page (BOOTH): https://lawdamassy.booth.pm/items/9344958
 - `version.json`: the latest version. The tool checks it once a day and shows a notice in its settings window when a new version is out.
 - To update, download the new version from your BOOTH purchase history and import it over the old one.
+
+## Tips
+
+- [Making your own shader (with a ready-made prompt for AI)](tips/custom-shader.en.md)
 
 ## Changelog
 
