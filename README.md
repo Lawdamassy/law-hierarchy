@@ -36,8 +36,6 @@ Unity のヒエラルキーを見やすくするエディタ拡張「Law Hierarc
 #### 注意
 - 「Unity に適用」の修正により、1.0.2 で消えていた設定が効くようになります。更新後に Unity の見た目が変わって見える場合は、設定の「Unity」ページで確認してください
 
-#### 既知の問題
-- 保存していないシーンで再生して止めると、色とロックの記録が消え、「編集できない」状態だけが残ることがあります。Law でロックを押すと外れます
 
 ### ver 1.0.2
 - フォルダをガラス風の見た目にできるように。スタイルを付けていないフォルダにも、まとめて色・アイコンを付けられるように
@@ -89,8 +87,7 @@ The tool's code is not here. The tool is sold on BOOTH.
 #### Note
 - Because of the "Apply to Unity" fix, settings that were lost in 1.0.2 now take effect. If Unity looks different after updating, check the "Unity" page in the settings
 
-#### Known issue
-- In an unsaved scene, entering and leaving Play mode can drop the color and lock records, leaving only the "not editable" state. Pressing Law's lock removes it
+
 
 ### ver 1.0.2
 - Folders can now have a glass look. Folders without their own style can get a color and icon all at once
