@@ -2,7 +2,7 @@
 
 [日本語](custom-shader.md)
 
-> Available in versions newer than 1.0.2.
+> Available in version 1.0.3 and later.
 
 In Law Hierarchy, you can put a custom shader over the images of the header, the background, the image over Unity and folders, using **Effect → Custom**.
 This page explains how to have an AI (ChatGPT, Claude, Gemini, etc.) write that shader for you.

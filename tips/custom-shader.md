@@ -2,7 +2,7 @@
 
 [English](custom-shader.en.md)
 
-> ver 1.0.2 より新しい版で使えます。
+> ver 1.0.3 以降で使えます。
 
 Law Hierarchy では、ヘッダー・背景・Unity に重ねる画像・フォルダの画像に、カスタムシェーダー（「効果を付与 → カスタム」）を重ねられます。
 このページは、そのシェーダーを AI（ChatGPT・Claude・Gemini など）に作ってもらうための手引きです。
